@@ -1,0 +1,11 @@
+{
+  "name": "mac-glamstudio-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sass": "sass src/scss/style.scss public/assets/css/style.css --watch"
+  },
+  "dependencies": {
+    "sass": "^1.108.2"
+  }
+}

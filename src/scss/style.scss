@@ -1,0 +1,2060 @@
+$gold: #b28a43;
+$gold-light: #e8c878;
+$ink: #211f1d;
+$cream: #f7f4ef;
+$serif: "Cormorant Garamond", Georgia, serif;
+$sans: "Poppins", Arial, sans-serif;
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    color: $ink;
+    background: $cream;
+    font-family: $sans;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HEADER */
+
+/* ==============================
+   HEADER
+============================== */
+
+.SiteHeader {
+    position: relative;
+    width: 100%;
+    height: 4.875rem;
+    padding: 0 3.1%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fbfaf7;
+    border-bottom: 0.0625rem solid #e8e2d9;
+    z-index: 100;
+
+    /* LOGO */
+
+    .Brand {
+        width: 16.875rem;
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+
+        img {
+            width: 100%;
+            max-width: 10.625rem;
+            height: auto;
+            object-fit: contain;
+        }
+    }
+
+    /* MOBILE MENU BUTTON */
+
+    .MenuToggle {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border: 0;
+        background: transparent;
+        color: $ink;
+        font-size: 1.375rem;
+        cursor: pointer;
+    }
+
+    /* MAIN NAVIGATION */
+
+    .MainNav {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.75rem;
+        cursor: pointer;
+
+        > a {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            color: $ink;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: color 0.25s ease;
+
+            &:hover,
+            &.Active {
+                color: $gold;
+            }
+        }
+    }
+
+    /* DROPDOWN WRAPPER */
+
+    .NavDropdownWrap {
+        position: relative;
+        height: 100%;
+        display: flex;
+        align-items: center;
+    }
+
+    /* DROPDOWN BUTTON */
+
+    .NavDropdownToggle {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4375rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: $ink;
+        font-family: inherit;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: color 0.25s ease;
+
+        &:hover,
+        &[aria-expanded="true"] {
+            color: $gold;
+        }
+
+        i {
+            font-size: 0.625rem;
+            transition: transform 0.25s ease;
+        }
+
+        &[aria-expanded="true"] i {
+            transform: rotate(180deg);
+        }
+    }
+
+    /* DROPDOWN MENU */
+
+    .NavDropdown {
+        position: absolute;
+        top: calc(100% - 0.125rem);
+        left: 0;
+        width: 12.5rem;
+        display: none;
+        flex-direction: column;
+        gap: 0.1875rem;
+        padding: 0.5rem;
+        background: #fbfaf7;
+        border: 0.0625rem solid #e5ded3;
+        border-radius: 0.5rem;
+        box-shadow: 0 0.375rem 1rem #00000018;
+        z-index: 110;
+
+        &.Open {
+            display: flex;
+        }
+
+        a {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 0.6875rem 0.75rem;
+            border-radius: 0.3125rem;
+            color: $ink;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: background 0.2s ease, color 0.2s ease;
+
+            &:hover {
+                background: #f0e7d6;
+                color: #99732f;
+            }
+        }
+    }
+
+    /* HEADER CTA */
+
+    .HeaderCta {
+        min-width: 11.25rem;
+        height: 2.625rem;
+        padding: 0 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border: 0.0625rem solid $gold;
+        border-radius: 1.875rem;
+        background: $gold;
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: background 0.25s ease, color 0.25s ease;
+
+        i {
+            font-size: 0.875rem;
+        }
+
+        &:hover {
+            background: transparent;
+            color: $gold;
+        }
+    }
+}
+
+
+/* ==============================
+   MOBILE HEADER
+============================== */
+
+@media (max-width: 40.625rem) {
+
+    .SiteHeader {
+        height: 4.375rem;
+        padding: 0 1rem;
+        justify-content: space-between;
+
+        /* LOGO */
+
+        .Brand {
+            width: auto;
+            max-width: 11.25rem;
+
+            img {
+                width: 100%;
+                max-width: 9.75rem;
+            }
+        }
+
+        /* MENU BUTTON */
+
+        .MenuToggle {
+            display: flex;
+            order: 3;
+        }
+
+        /* MOBILE NAVIGATION */
+
+        .MainNav {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: auto;
+            max-height: calc(100vh - 4.375rem);
+            display: none;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: 0;
+            padding: 0.625rem 1rem 1rem;
+            overflow-y: auto;
+            background: #fbfaf7;
+            border-top: 0.0625rem solid #e8e2d9;
+            box-shadow: 0 0.5rem 1rem #00000012;
+
+            &.Open {
+                display: flex;
+            }
+
+            > a {
+                min-height: 2.875rem;
+                height: auto;
+                padding: 0.75rem 0.5rem;
+                border-bottom: 0.0625rem solid #eee9e1;
+                font-size: 0.875rem;
+            }
+        }
+
+        /* MOBILE DROPDOWN WRAPPER */
+
+        .NavDropdownWrap {
+            width: 100%;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            border-bottom: 0.0625rem solid #eee9e1;
+        }
+
+        /* MOBILE DROPDOWN BUTTON */
+
+        .NavDropdownToggle {
+            width: 100%;
+            min-height: 2.875rem;
+            height: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        /* MOBILE DROPDOWN MENU */
+
+        .NavDropdown {
+            position: static;
+            width: 100%;
+            display: none;
+            gap: 0;
+            padding: 0 0 0.5rem 0.75rem;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+
+            &.Open {
+                display: flex;
+            }
+
+            a {
+                min-height: 2.5rem;
+                padding: 0.625rem 0.75rem;
+                font-size: 0.8125rem;
+            }
+        }
+
+        /* MOBILE CTA */
+
+        .HeaderCta {
+            min-width: auto;
+            height: 2.25rem;
+            margin-left: auto;
+            margin-right: 0.625rem;
+            padding: 0 0.75rem;
+            font-size: 0.625rem;
+
+            i {
+                font-size: 0.75rem;
+            }
+        }
+    }
+}
+
+/* HERO SECTION */
+
+.Hero {
+    min-height: 30.375rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+    background: #292725;
+
+    .HeroPhoto {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50%;
+        height: 100%;
+        z-index: 0;
+        background-image: url("../images/hero-man.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .HeroShade {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+            90deg,
+            rgba(27, 26, 25, .98) 0%,
+            rgba(33, 31, 29, .90) 40%,
+            rgba(33, 31, 29, .35) 75%,
+            rgba(33, 31, 29, .10) 100%
+        );
+    }
+
+    .HeroContent {
+        position: relative;
+        z-index: 2;
+        width: 50%;
+        padding: 2.625rem 2% 2rem 6.1%;
+    }
+
+    .Eyebrow {
+        font-size: 0.75rem;
+        letter-spacing: 0.125rem;
+        margin: 0 0 1.25rem;
+        color: #f1eee8;
+
+        span {
+            color: $gold-light;
+            padding: 0 0.1875rem;
+        }
+    }
+
+    h1 {
+        font: 600 clamp(2.625rem, 5vw, 3.875rem)/.92 $serif;
+        margin: 0 0 1.125rem;
+        letter-spacing: -0.05rem;
+
+        em {
+            color: $gold-light;
+            font-weight: 600;
+        }
+    }
+
+    .HeroCopy {
+        font-size: 1rem;
+        line-height: 1.55;
+        margin: 0 0 1.125rem;
+        color: #f4f1ed;
+    }
+
+    .HeroActions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 0.9375rem;
+        margin-top: 1.875rem;
+
+        .Button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.625rem;
+            max-width: 100%;
+            padding: 0.9375rem 1.375rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s ease;
+
+            i {
+                font-size: 0.875rem;
+            }
+        }
+
+        .ButtonGold {
+            background: #c9a45c;
+            color: #fff;
+
+            &:hover {
+                background: #b58e47;
+            }
+        }
+
+        .ButtonOutline {
+            border: 0.0625rem solid #c9a45c;
+            color: #fff;
+            background: transparent;
+
+            &:hover {
+                background: #c9a45c;
+                color: #fff;
+            }
+        }
+    }
+
+    .HeroBenefits {
+        display: flex;
+        margin-top: 1.25rem;
+        max-width: 26.875rem;
+        width: 100%;
+
+        div {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.375rem;
+            padding: 0 0.625rem;
+            border-right: 0.0625rem solid #aaa6a0;
+            font-size: 0.75rem;
+            line-height: 1.35;
+
+            &:first-child {
+                padding-left: 0;
+            }
+
+            &:last-child {
+                border: 0;
+            }
+        }
+
+        i {
+            color: $gold-light;
+            font-size: 1.5625rem;
+        }
+    }
+
+    .BeforeAfter {
+        position: absolute;
+        z-index: 3;
+        right: 5.5%;
+        bottom: 1.0625rem;
+        width: 16.875rem;
+        height: 9rem;
+        border: 0.125rem solid #fff;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 0.1875rem 0.75rem #0005;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        span {
+            position: absolute;
+            bottom: 0.375rem;
+            padding: 0.1875rem 0.75rem;
+            border-radius: 0.3125rem;
+            background: #242321dc;
+            color: #fff;
+            font-size: 0.6875rem;
+        }
+    }
+
+    .BeforeLabel {
+        left: 13%;
+    }
+
+    .AfterLabel {
+        right: 13%;
+        background: #e4c47d !important;
+        color: #211f1d !important;
+    }
+}
+
+/* ==============================
+   SECTION COMMON STYLES
+============================== */
+
+.Systems,
+.Services {
+
+    padding: 1.625rem 3.1% 0;
+
+    .SectionHeading {
+        text-align: center;
+        margin: 0 auto 1.25rem;
+
+        .SectionKicker {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            font-size: 0.6875rem;
+            letter-spacing: 0.125rem;
+            margin: 0 0 0.1875rem;
+
+            span {
+                width: 3.375rem;
+                height: 0.0625rem;
+                background: $gold;
+            }
+        }
+
+        h2 {
+            font: 700 clamp(1.875rem, 3.2vw, 2.375rem)/1.05 $serif;
+            margin: 0 0 0.375rem;
+            color: #171615;
+        }
+
+        > p:last-child {
+            max-width: 43rem;
+            margin: 0 auto;
+            font-size: 0.8125rem;
+            line-height: 1.7;
+        }
+    }
+}
+
+
+/* ==============================
+   SYSTEMS SECTION
+============================== */
+
+.Systems {
+
+    /* SYSTEM FEATURES */
+
+    .SystemFeatures {
+        width: 100%;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        gap: 1.25rem;
+        margin: 1.5rem 0 1.75rem;
+
+        .FeatureItem {
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0.375rem;
+            padding: 1rem 0.625rem;
+            text-align: center;
+
+            i {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 2.875rem;
+                height: 2.875rem;
+                margin-bottom: 0.375rem;
+                border-radius: 50%;
+                background: #f4eddf;
+                color: $gold;
+                font-size: 1.25rem;
+            }
+
+            h3 {
+                margin: 0;
+                color: #201b13;
+                font-size: 0.9375rem;
+                font-weight: 600;
+            }
+
+            p {
+                max-width: 12.5rem;
+                margin: 0;
+                color: #77716a;
+                font-size: 0.75rem;
+                line-height: 1.6;
+            }
+        }
+    }
+
+    .SystemCardTitle {
+        text-align: center;
+        width: 100%;
+    }
+
+
+    /* SYSTEM GRID */
+
+.SystemGrid {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    width: 100%;
+
+    > .SystemCard {
+        flex: 1 1 calc((100% - 1.5rem) / 3);
+        min-width: 0;
+    }
+
+    .SystemCard[hidden] {
+        display: none !important;
+    }
+}
+
+
+    /* SYSTEM CARD */
+
+    .SystemCard {
+        display: flex;
+        flex-wrap: wrap;
+        align-content: space-between;
+        align-items: center;
+        min-height: 13.125rem;
+        padding: 0.625rem 0.625rem 0.375rem;
+        border: 0.0625rem solid #e1dcd5;
+        border-radius: 0.9375rem;
+        background: #faf8f5;
+        box-shadow: 0 0.1875rem 0.75rem #0000000c;
+        overflow: hidden;
+
+        .SystemImage {
+            width: 50%;
+            height: 10rem;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .SystemInfo {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding-left: 0.475rem;
+
+            h3 {
+                width: 100%;
+                font-family: $serif;
+                font-size: 1.125rem;
+                font-weight: bold;
+                text-align: start;
+                margin: 0 0 0.3125rem;
+                white-space: nowrap;
+            }
+
+            .Price {
+                display: block;
+                align-self: flex-start;
+                width: fit-content;
+                padding: 0.375rem 0.5rem;
+                margin-bottom: 0.5rem;
+                border-radius: 0.5rem;
+                background: rgb(207, 167, 106);
+                color: rgb(58, 32, 8);
+                font-size: 0.9375rem;
+                font-weight: 700;
+                white-space: nowrap;
+            }
+
+            ul {
+                display: flex;
+                flex-direction: column;
+                gap: 0.125rem;
+                width: 100%;
+                padding: 0;
+                margin: 0;
+                list-style: none;
+                font-size: 0.6875rem;
+                font-weight: 500;
+                line-height: 1.6;
+
+                li {
+                    white-space: nowrap;
+
+                    &::before {
+                        content: "✓";
+                        color: #99732f;
+                        font-weight: 700;
+                        margin-right: 0.3125rem;
+                    }
+                }
+            }
+        }
+
+        .CardLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    flex: 0 0 100%;
+    padding: 0.375rem;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+
+    i {
+        color: $gold;
+    }
+}
+    }
+
+
+    /* VIEW ALL SYSTEMS */
+
+    .AllSystems {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 20rem;
+        max-width: 100%;
+        height: 2.125rem;
+        margin: 0.9375rem auto 0;
+        border: 0.0625rem solid $gold;
+        border-radius: 1.375rem;
+        font-size: 0.85rem;
+        font-weight: bolder;
+
+        i {
+            color: $gold;
+        }
+    }
+    
+    /* SYSTEM DETAILS MODAL */
+
+.SystemModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+
+    &.Active {
+        display: flex;
+    }
+
+    .ModalOverlay {
+        position: absolute;
+        inset: 0;
+        background: #000000a6;
+    }
+
+    .ModalContent {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        width: 100%;
+        max-width: 42rem;
+        padding: 1.5rem;
+        border: 1px solid #e1dcd5;
+        border-radius: 0.9375rem;
+        background: #faf8f5;
+
+        .ModalClose {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            border: none;
+            border-radius: 50%;
+            background: #f0e9df;
+            color: #333;
+            font-size: 1.125rem;
+            cursor: pointer;
+        }
+
+        .ModalImage {
+            width: 45%;
+            height: 17rem;
+            object-fit: contain;
+        }
+
+        .ModalInfo {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.875rem;
+
+            .ModalTitle {
+                font-family: $serif;
+                font-size: 1.5rem;
+                color: #201b13;
+            }
+
+            .ModalPrice {
+                padding: 0.375rem 0.625rem;
+                border-radius: 0.5rem;
+                background: rgb(207, 167, 106);
+                color: rgb(58, 32, 8);
+                font-size: 1rem;
+            }
+
+            .ModalFeatures {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+                width: 100%;
+                padding: 0;
+                margin: 0;
+                list-style: none;
+                font-size: 0.8125rem;
+
+                li {
+                    &::before {
+                        content: "✓";
+                        margin-right: 0.5rem;
+                        color: #99732f;
+                        font-weight: 700;
+                    }
+                }
+            }
+
+            .ModalBookBtn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                width: 100%;
+                padding: 0.75rem;
+                border-radius: 1.375rem;
+                background: $gold;
+                color: #fff;
+                font-size: 0.875rem;
+                text-decoration: none;
+                text-align: center;
+            }
+        }
+    }
+
+    // MOBILE
+
+@media (max-width: 40.625rem) {
+
+    padding: 1rem;
+
+    align-items: center;
+    justify-content: center;
+
+    .ModalContent {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 21rem;
+        height: auto;
+        max-height: 80vh;
+        min-height: auto;
+        flex: 0 1 auto;
+        margin: auto;
+        padding: 1rem;
+        overflow-y: auto;
+
+        .ModalImage {
+            width: 100%;
+            height: 9rem;
+            flex: 0 0 auto;
+        }
+
+        .ModalInfo {
+            width: 100%;
+            gap: 0.5rem;
+
+            .ModalTitle {
+                font-size: 1.2rem;
+                margin: 0;
+            }
+
+            .ModalPrice {
+                font-size: 0.9rem;
+                padding: 0.3rem 0.5rem;
+                margin: 0;
+            }
+
+            .ModalFeatures {
+                gap: 0.25rem;
+                font-size: 0.75rem;
+            }
+
+            .ModalBookBtn {
+                padding: 0.625rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        .ModalClose {
+            top: 0.5rem;
+            right: 0.5rem;
+        }
+    }
+}
+}
+}
+
+/* SERVICES SECTION */
+
+.Services {
+    padding-top: 2.25rem;
+    padding-bottom: 1.25rem;
+
+    .SectionHeading {
+        margin-bottom: 1.0625rem;
+
+        h2 {
+            font: 700 clamp(1.875rem, 3.2vw, 2.375rem)/1.05 $serif;
+            margin: 0 0 0.1875rem;
+            color: #171615;
+        }
+
+        > p:last-child {
+            margin: 0;
+            font-size: 0.8125rem;
+            text-align: center;
+            width: 100%;
+        }
+    }
+
+    .ServiceGrid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+
+        > .ServiceCard {
+            flex: 1 1 calc((100% - 3rem) / 5);
+            min-width: 0;
+        }
+    }
+
+    .ServiceCard {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 0.0625rem solid #e2ddd6;
+        border-radius: 0.8125rem;
+        background: #f4f0e9;
+        box-shadow: 0 0.1875rem 0.625rem #0000000b;
+
+        > img {
+            display: block;
+            width: 100%;
+            height: 6.5rem;
+            object-fit: cover;
+        }
+
+        .ServiceTitle {
+            min-height: 3.375rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8125rem;
+            padding: 0.375rem;
+
+            i {
+                color: #967333;
+                font-size: 1.375rem;
+            }
+
+            strong {
+                font-size: 0.75rem;
+                line-height: 1.35;
+            }
+        }
+    }
+}
+
+/* CONSULTATION SECTION */
+
+.ConsultationBanner {
+    min-height: 9.0625rem;
+    background:
+        linear-gradient(90deg, #171614d9, #17161445),
+        url("../images/consultation-bg.jpg.jpg") center 48% / cover no-repeat;
+    color: #fff;
+
+    .ConsultationInner {
+        min-height: 9.0625rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        gap: 1.875rem;
+        padding: 1.25rem 8%;
+
+        h2 {
+            font: 600 clamp(2.1875rem, 5.8vw, 2.5rem)/1.05 $serif;
+            margin: 0;
+
+            em {
+                color: $gold-light;
+                font-weight: 600;
+            }
+        }
+
+        .Button {
+            color: white;
+            font-size: 0.875rem;
+            padding: 0.75rem;
+            background-color: rgb(202, 163, 91);
+            border-radius: 0.625rem;
+        }
+    }
+}
+
+/* ==============================
+   CONSULTATION SECTION
+============================== */
+
+.Consultation {
+
+    padding: 4rem 5% 4.5rem;
+    background: #faf8f5;
+
+    .ConsultationHeading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        text-align: center;
+        margin-bottom: 2.5rem;
+
+        .SectionKicker {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            font-size: 0.6875rem;
+            letter-spacing: 0.125rem;
+            margin: 0;
+
+            span {
+                width: 3.375rem;
+                height: 0.0625rem;
+                background: $gold;
+            }
+        }
+
+        h2 {
+            margin: 0;
+            color: #171615;
+            font: 700 clamp(1.875rem, 3.2vw, 2.375rem)/1.2 $serif;
+        }
+
+        > p:last-child {
+            max-width: 40rem;
+            margin: 0;
+            color: #77716a;
+            font-size: 0.8125rem;
+            line-height: 1.7;
+        }
+    }
+
+
+    /* CONSULTATION CONTENT */
+
+    .ConsultationContent {
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        gap: 2.5rem;
+        width: 100%;
+        max-width: 75rem;
+        margin: 0 auto;
+
+
+        /* LEFT SIDE */
+
+        .ConsultationDetails {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1 1 0;
+            min-width: 0;
+            gap: 1rem;
+
+            h3 {
+                margin: 0;
+                color: #201b13;
+                font: 700 1.75rem/1.3 $serif;
+            }
+
+            > p {
+                max-width: 29rem;
+                margin: 0;
+                color: #77716a;
+                font-size: 0.875rem;
+                line-height: 1.8;
+            }
+
+
+            /* BENEFITS */
+
+            .ConsultationBenefits {
+                display: flex;
+                flex-direction: column;
+                gap: 1.375rem;
+                margin-top: 0.75rem;
+
+                .ConsultationBenefit {
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+
+                    > i {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        flex: 0 0 2.875rem;
+                        width: 2.875rem;
+                        height: 2.875rem;
+                        border-radius: 50%;
+                        background: #f0e7d8;
+                        color: $gold;
+                        font-size: 1.125rem;
+                    }
+
+                    div {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 0.25rem;
+
+                        h4 {
+                            margin: 0;
+                            color: #201b13;
+                            font-size: 0.9375rem;
+                            font-weight: 600;
+                        }
+
+                        p {
+                            margin: 0;
+                            color: #77716a;
+                            font-size: 0.75rem;
+                            line-height: 1.6;
+                        }
+                    }
+                }
+            }
+        }
+
+
+        /* RIGHT SIDE - FORM */
+
+        .ConsultationFormWrapper {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 0;
+            min-width: 0;
+            gap: 0.625rem;
+            padding: 1.75rem;
+            border: 0.0625rem solid #e1dcd5;
+            border-radius: 1rem;
+            background: #fff;
+            box-shadow: 0 0.25rem 1rem #0000000a;
+
+            h3 {
+                margin: 0;
+                color: #201b13;
+                font: 700 1.5rem/1.3 $serif;
+            }
+
+            > p {
+                margin: 0 0 0.75rem;
+                color: #77716a;
+                font-size: 0.8125rem;
+                line-height: 1.6;
+            }
+
+
+            /* FORM */
+
+            .ConsultationForm {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+
+                .FormGroup {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.375rem;
+                    width: 100%;
+
+                    label {
+                        color: #302a22;
+                        font-size: 0.8125rem;
+                        font-weight: 600;
+                    }
+
+                    input,
+                    select,
+                    textarea {
+                        width: 100%;
+                        padding: 0.75rem 0.875rem;
+                        border: 0.0625rem solid #e1dcd5;
+                        border-radius: 0.5rem;
+                        outline: none;
+                        background: #faf8f5;
+                        color: #302a22;
+                        font: inherit;
+                        font-size: 0.8125rem;
+                        transition: border-color 0.2s ease;
+
+                        &:focus {
+                            border-color: $gold;
+                        }
+
+                        &::placeholder {
+                            color: #aaa39a;
+                        }
+                    }
+
+                    select {
+                        cursor: pointer;
+                    }
+
+                    textarea {
+                        min-height: 6rem;
+                        resize: vertical;
+                    }
+                }
+
+
+                /* SUBMIT BUTTON */
+
+                .ConsultationSubmit {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.625rem;
+                    width: 100%;
+                    padding: 0.875rem 1rem;
+                    margin-top: 0.25rem;
+                    border: none;
+                    border-radius: 1.5rem;
+                    background: $gold;
+                    color: #fff;
+                    font-size: 0.8125rem;
+                    font-weight: 700;
+                    letter-spacing: 0.04rem;
+                    cursor: pointer;
+                    transition: background 0.2s ease;
+
+                    i {
+                        font-size: 0.75rem;
+                    }
+
+                    &:hover {
+                        background: #a77e42;
+                    }
+                }
+            }
+        }
+    }
+
+
+    /* TABLET */
+
+    @media (max-width: 56.25rem) {
+
+        padding: 3.5rem 4%;
+
+        .ConsultationContent {
+            gap: 1.5rem;
+
+            .ConsultationDetails {
+                .ConsultationBenefits {
+                    gap: 1.125rem;
+                }
+            }
+
+            .ConsultationFormWrapper {
+                padding: 1.375rem;
+            }
+        }
+    }
+
+
+    /* MOBILE */
+
+    @media (max-width: 40.625rem) {
+
+        padding: 3rem 5%;
+
+        .ConsultationHeading {
+            margin-bottom: 1.75rem;
+
+            h2 {
+                font-size: 1.75rem;
+            }
+
+            > p:last-child {
+                font-size: 0.75rem;
+            }
+        }
+
+        .ConsultationContent {
+            flex-direction: column;
+            gap: 2rem;
+
+            .ConsultationDetails {
+                gap: 0.75rem;
+
+                h3 {
+                    font-size: 1.5rem;
+                }
+
+                > p {
+                    font-size: 0.8125rem;
+                }
+
+                .ConsultationBenefits {
+                    gap: 1rem;
+                    margin-top: 0.5rem;
+
+                    .ConsultationBenefit {
+                        gap: 0.75rem;
+
+                        > i {
+                            flex-basis: 2.625rem;
+                            width: 2.625rem;
+                            height: 2.625rem;
+                            font-size: 1rem;
+                        }
+
+                        div {
+                            h4 {
+                                font-size: 0.875rem;
+                            }
+
+                            p {
+                                font-size: 0.75rem;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .ConsultationFormWrapper {
+                padding: 1.25rem;
+                gap: 0.5rem;
+
+                h3 {
+                    font-size: 1.375rem;
+                }
+
+                .ConsultationForm {
+                    gap: 0.875rem;
+
+                    .FormGroup {
+                        input,
+                        select,
+                        textarea {
+                            padding: 0.7rem 0.75rem;
+                            font-size: 0.8125rem;
+                        }
+                    }
+
+                    .ConsultationSubmit {
+                        padding: 0.8rem;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* FOOTER */
+.SiteFooter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.875rem;
+    padding: 2.5rem 7% 1.25rem;
+    background: #000;
+    color: #f5f0e8;
+
+    .FooterBrand,
+    .FooterContact,
+    .FooterSocial {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .FooterBrand {
+        border-right: 0.0625rem solid #fff;
+        padding-right: 2rem;
+
+        img {
+            display: block;
+            width: 100%;
+            max-width: 15.3125rem;
+            height: auto;
+            object-fit: contain;
+        }
+    }
+
+    .FooterContact {
+        border-right: 0.0625rem solid #fff;
+        padding-right: 2rem;
+
+        p {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            color: #c4c0b9;
+            font-size: 0.875rem;
+            line-height: 1.7;
+            margin-bottom: 0.875rem;
+        }
+
+        i {
+            flex-shrink: 0;
+            color: $gold;
+            font-size: 1rem;
+            margin-top: 0.2rem;
+        }
+    }
+
+    .FooterSocial {
+        > p {
+            color: $gold;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        > div {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        a {
+            width: 2.375rem;
+            height: 2.375rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 0.0625rem solid #777;
+            border-radius: 50%;
+            color: #f5f0e8;
+            transition: 0.3s;
+
+            &:hover {
+                background: $gold;
+                border-color: $gold;
+                color: #000;
+            }
+        }
+    }
+
+    .FooterBottom {
+        flex: 0 0 100%;
+        text-align: center;
+        border-top: 0.0625rem solid #444;
+        padding-top: 1.125rem;
+
+        p {
+            color: #aaa49b;
+            font-size: 0.8rem;
+        }
+    }
+}
+
+
+// TABLET
+
+@media (max-width: 768px) {
+
+    .SiteFooter {
+        gap: 1.5rem;
+        padding: 2.5rem 5% 1.25rem;
+
+        .FooterBrand,
+        .FooterContact,
+        .FooterSocial {
+            flex: 1 1 40%;
+        }
+
+        .FooterBrand,
+        .FooterContact {
+            padding-right: 1rem;
+        }
+    }
+}
+
+
+// MOBILE
+
+@media (max-width: 600px) {
+
+    .SiteFooter {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.25rem;
+        padding: 1.875rem 1.375rem 1.125rem;
+
+        .FooterBrand {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+
+            img {
+                display: block;
+                width: 100%;
+                max-width: 15.3125rem;
+                height: auto;
+                object-fit: contain;
+            }
+        }
+
+        .FooterBrand,
+        .FooterContact,
+        .FooterSocial {
+            flex: none;
+            width: 100%;
+        }
+
+        .FooterBrand,
+        .FooterContact {
+            border-right: none;
+            border-bottom: 0.0625rem solid #444;
+            padding-right: 0;
+            padding-bottom: 1rem;
+        }
+
+        .FooterSocial {
+            padding-left: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .FooterBottom {
+            padding-top: 1rem;
+        }
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 56.25rem) {
+
+    .SiteHeader {
+        padding: 0 1.375rem;
+
+        .Brand {
+            width: 13.75rem;
+        }
+
+        .MainNav {
+            gap: 0.9375rem;
+
+            a {
+                font-size: 0.6875rem;
+            }
+        }
+
+        .HeaderCta {
+            font-size: 0.625rem;
+            padding: 0.625rem;
+        }
+    }
+
+    .Hero {
+        .HeroContent {
+            width: 60%;
+            padding-left: 5%;
+        }
+
+        .BeforeAfter {
+            width: 13.75rem;
+            height: 7.375rem;
+            right: 3%;
+        }
+    }
+
+    .Systems {
+        .SystemCard {
+            .SystemImage {
+                width: 45%;
+                height: 7.8125rem;
+                padding: 1rem;
+            }
+
+            .SystemInfo {
+                h3 {
+                    font-size: 1rem;
+                }
+
+                ul {
+                    font-size: 0.4625rem;
+                }
+            }
+        }
+    }
+
+    .Services {
+        .ServiceGrid {
+            gap: 0.4375rem;
+        }
+
+        .ServiceCard {
+            > img {
+                height: 5.3125rem;
+            }
+
+            .ServiceTitle {
+                gap: 0.4375rem;
+
+                strong {
+                    font-size: 0.625rem;
+                }
+            }
+        }
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 40.625rem) {
+
+    .SiteHeader {
+        height: 4.25rem;
+        padding: 0 1rem;
+
+        .Brand {
+            width: 12.8125rem;
+        }
+
+        .MenuToggle {
+            display: block;
+            margin-left: auto;
+        }
+
+        .HeaderCta {
+            display: none;
+        }
+
+        .MainNav {
+            display: none;
+            position: absolute;
+            top: 4.25rem;
+            left: 0;
+            right: 0;
+            height: auto;
+            padding: 0.875rem 1.25rem 1.125rem;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.0625rem;
+            background: #fbfaf7;
+            box-shadow: 0 0.5rem 0.75rem #0002;
+
+            &.Open {
+                display: flex;
+            }
+
+            a.Active::after {
+                bottom: -0.3125rem;
+            }
+        }
+    }
+
+
+.Hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 43.125rem;
+
+    .HeroPhoto {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background-image: url("../images/hero-man.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .HeroShade {
+        background: linear-gradient(90deg,
+                rgba(27, 26, 25, .85),
+                rgba(33, 31, 29, .45));
+    }
+
+    .HeroContent {
+        width: 100%;
+        padding: 1.875rem 1.375rem 0;
+    }
+
+    .Eyebrow {
+        font-size: 0.5625rem;
+        letter-spacing: 0.0875rem;
+        margin-bottom: 0.9375rem;
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+
+    .HeroCopy {
+        font-size: 0.8125rem;
+    }
+
+    .HeroActions {
+        .Button {
+            font-size: 0.625rem;
+            min-height: 2.4375rem;
+        }
+    }
+
+    .ButtonOutline {
+        min-width: 15.3125rem;
+    }
+
+    .HeroBenefits {
+        max-width: 100%;
+        margin-top: 1rem;
+
+        div {
+            font-size: 0.625rem;
+        }
+
+        i {
+            font-size: 1.25rem;
+        }
+    }
+
+    .BeforeAfter {
+        position: relative;
+        align-self: center;
+        width: 12.25rem;
+        height: 7rem;
+        right: auto;
+        bottom: auto;
+        margin: 1.25rem auto 1rem;
+        border-radius: 0.625rem;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        span {
+            font-size: 0.5rem;
+            bottom: 0.1875rem;
+            padding: 0.125rem 0.4375rem;
+        }
+    }
+}
+
+/* SYSTEMS SECTION */
+
+.Systems,
+.Services {
+
+    padding-left: 1rem;
+    padding-right: 1rem;
+
+    .SectionHeading {
+
+        h2 {
+            font-size: 1.875rem;
+        }
+
+        > p:last-child {
+            font-size: 0.6875rem;
+            line-height: 1.6;
+        }
+    }
+}
+
+
+.Systems {
+
+    .SystemFeatures {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 0.5rem;
+        margin: 1.25rem 0;
+
+        .FeatureItem {
+            flex: 1 1 calc(50% - 0.5rem);
+            padding: 0.75rem 0.375rem;
+            gap: 0.25rem;
+
+            i {
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 1.125rem;
+            }
+
+            h3 {
+                font-size: 0.8125rem;
+            }
+
+            p {
+                font-size: 0.6875rem;
+            }
+        }
+    }
+
+    .SystemGrid {
+        flex-direction: column;
+    }
+
+    .SystemCard {
+        min-height: 10.9375rem;
+        padding: 0.5625rem;
+
+        .SystemImage {
+            width: 48%;
+            height: 7.8125rem;
+        }
+
+        .SystemInfo {
+
+            h3 {
+                font-size: 1.1875rem;
+            }
+
+            ul {
+                font-size: 0.625rem;
+            }
+        }
+
+        .Price {
+            font-size: 0.75rem;
+        }
+    }
+}
+
+
+/* SYSTEMS MOBILE */
+
+@media (max-width: 40.625rem) {
+
+    .Systems {
+
+        gap: 2rem;
+
+        .SectionHeading {
+
+            .SectionKicker {
+                font-size: 0.7rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            > p:last-child {
+                font-size: 0.78rem;
+            }
+        }
+
+        .SystemFeatures {
+
+            flex-wrap: wrap;
+            gap: 2rem 1rem;
+
+            .FeatureItem {
+                flex: 1 1 calc(50% - 1rem);
+
+                i {
+                    width: 2.7rem;
+                    height: 2.7rem;
+                }
+
+                h3 {
+                    font-size: 0.85rem;
+                }
+
+                p {
+                    font-size: 0.7rem;
+                }
+            }
+        }
+
+        .SystemGrid {
+
+            flex-direction: column;
+
+            .SystemGridTitle {
+                font-size: 1.4rem;
+            }
+
+            .SystemCard {
+                flex: 1 1 100%;
+
+                .SystemImage {
+                    height: 13rem;
+                }
+            }
+        }
+    }
+}
+
+// service section
+    .Services {
+        padding-top: 2.125rem;
+
+        .ServiceGrid {
+            gap: 0.625rem;
+
+            > .ServiceCard {
+                flex: 1 1 calc((100% - 0.625rem) / 2);
+
+                &:last-child {
+                    flex: 1 1 100%;
+                }
+            }
+        }
+
+        .ServiceCard {
+            > img {
+                height: 7.5rem;
+            }
+
+            .ServiceTitle {
+                min-height: 3rem;
+
+                strong {
+                    font-size: 0.6875rem;
+                }
+            }
+        }
+    }
+
+    .ConsultationBanner {
+        .ConsultationInner {
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 1.125rem;
+            padding: 1.5625rem 1.375rem;
+
+            h2 {
+                font-size: 1.9375rem;
+            }
+
+            .Button {
+                min-width: 0;
+                width: 100%;
+                font-size: 0.625rem;
+            }
+        }
+    }
+
+    .SiteFooter {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.9375rem;
+        padding: 1.5625rem 1.375rem;
+
+        .FooterBrand,
+        .FooterContact {
+            flex: none;
+            border-right: 0;
+            border-bottom: 0.0625rem solid #777;
+            padding: 0 0 0.9375rem;
+            background-image: none;
+        }
+
+        .FooterBrand {
+            img {
+                max-width: 15.3125rem;
+                background-image: none;
+                // mix-blend-mode: multiply;
+            }
+        }
+
+        .FooterContact {
+            padding-bottom: 0.75rem;
+        }
+
+        .FooterSocial {
+            flex: none;
+            padding-left: 0;
+        }
+    }
+}
