@@ -1,21 +1,73 @@
-# MAC GlamStudio – PHP + SCSS frontend
+# Elite Hair Studio
 
-## Project structure
-- `public/index.php` – page markup and PHP arrays for the repeated cards
-- `public/assets/css/style.css` – starter CSS used by the page immediately
-- `src/scss/style.scss` – editable SCSS source
-- `public/assets/images/` – image crops taken from your supplied screenshot
-- `public/assets/js/main.js` – mobile navigation toggle
+A responsive hair studio website built using PHP, SCSS, JavaScript, and HTML. Designed to showcase hair replacement systems, services, and consultation options.
 
-## Run the website
-1. Install PHP and Node.js.
-2. Open this folder in VS Code.
-3. Open a terminal in this folder and run: `npm install -D sass`
-4. In terminal 1, run: `npm run sass`
-5. In terminal 2, run: `php -S localhost:8000 -t public`
+## 🚀 Features
+
+- Responsive website layout
+- Hair replacement system showcase
+- Service navigation and dropdown menus
+- Product details popup
+- Consultation form with PHP backend
+- Mobile-friendly navigation
+
+## 🛠️ Technologies Used
+
+- PHP
+- HTML5
+- SCSS / CSS3
+- JavaScript
+- Font Awesome
+
+## ⚙️ Run Locally
+
+### Prerequisites
+- PHP
+- Node.js
+- npm
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Santhosh68926/Elite-Hair-Studio.git
+   ```
+
+2. Navigate to the project folder:
+
+   ```bash
+   cd Elite-Hair-Studio
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the SCSS compiler:
+
+   ```bash
+   npm run sass
+   ```
+
+5. Start the PHP development server in another terminal:
+
+   ```bash
+   php -S localhost:8000 -t public
+   ```
+
 6. Open `http://localhost:8000` in your browser.
 
-Keep the Sass terminal running while editing `src/scss/style.scss`; it updates `public/assets/css/style.css`.
+## 🌐 Live Demo
 
-## Image note
-Only one screenshot was supplied. The images in `public/assets/images/` are crops from that screenshot, not original high-resolution assets. Some crops include a little of the original card layout. Replacing them with original photos later will improve visual accuracy.
+[View Elite Hair Studio](https://elitehairstudio.rf.gd/)
+
+## 📌 Repository
+
+[View on GitHub](https://github.com/Santhosh68926/Elite-Hair-Studio)
+
+---
+
+Developed by **Santhosh Kumar**
